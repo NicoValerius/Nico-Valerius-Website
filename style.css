@@ -80,11 +80,6 @@ body::before {
   inset: -3%;
   background: var(--bild) center / cover no-repeat;
   pointer-events: none;
-  animation: drift 30s ease-in-out infinite alternate;
-}
-
-@keyframes drift {
-  to { transform: translate(1%, -1%) scale(1.035); }
 }
 
 /* Auf langen Textseiten (Datenschutz) ist das Bild ruhiger */
@@ -325,6 +320,6 @@ main > * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  main > *, body::before { animation: none; }
+  main > * { animation: none; }
   .item, .item svg { transition: none; }
 }
