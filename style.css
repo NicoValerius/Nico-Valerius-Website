@@ -332,3 +332,70 @@ main > * {
   main > * { animation: none; }
   .item, .item svg { transition: none; }
 }
+
+/* ── Musik-Knopf ──────────────────────────────────────────
+   Vier feine Striche unten rechts in der Ecke. Sichtbar klein,
+   aber mit 48 px Fläche zum Tippen. */
+
+.ton {
+  position: fixed;
+  z-index: 2;
+  right: max(8px, env(safe-area-inset-right));
+  bottom: max(8px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* gleicher weicher Schleier wie hinter den Texten */
+.ton::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--bg);
+  filter: blur(9px);
+  opacity: 0.78;
+}
+
+.ton i {
+  width: 2px;
+  height: 14px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.74;
+  transform: scaleY(0.4);
+  transition: opacity 200ms ease, transform 260ms ease;
+}
+
+.ton i:nth-child(2) { transform: scaleY(0.85); }
+.ton i:nth-child(3) { transform: scaleY(0.6); }
+.ton i:nth-child(4) { transform: scaleY(0.25); }
+
+.ton:hover i, .ton[aria-pressed="true"] i { opacity: 1; }
+.ton[aria-pressed="true"] i { transition: opacity 200ms ease; }
+.ton[aria-busy="true"] i { animation: lade 700ms ease-in-out infinite alternate; }
+.ton:focus-visible { outline: 2px solid var(--focus); outline-offset: -6px; border-radius: 14px; }
+
+@keyframes lade { from { opacity: 0.25; } to { opacity: 0.9; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ton[aria-busy="true"] i { animation: none; }
+}
+
+/* iPhone: am Seitenrand statt am Bildschirm, damit Safaris Leiste frei bleibt */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 500px) and (max-aspect-ratio: 4/5) {
+    .ton { position: absolute; }
+  }
+}
