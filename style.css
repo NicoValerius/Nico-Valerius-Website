@@ -104,23 +104,6 @@ body:has(.doc)::before { opacity: 0.18; }
 
 .home footer::before { inset: -16px 60px; }
 
-/* iPhone (Safari): Das Bild hängt an der Seite statt am Bildschirm und ist
-   länger, damit es unten hinter der Adressleiste weiterläuft. */
-@supports (-webkit-touch-callout: none) {
-  @media (max-width: 500px) and (max-aspect-ratio: 4/5) {
-    /* kein Nachfedern, sonst sieht man eine leere Fläche unter dem Bild */
-    html:has(.home) { overscroll-behavior-y: none; }
-    body:has(.home) { position: relative; }
-    body:has(.home)::before {
-      position: absolute;
-      inset: -50px 0 auto;
-      height: calc(100% + 170px);
-    }
-    .home h1::before { opacity: 0.74; }
-    .home footer::before { inset: -22px 30px; opacity: 0.8; }
-  }
-}
-
 /* ── Glas ─────────────────────────────────────────────── */
 
 .glass {
@@ -395,11 +378,4 @@ main > * {
 @media (prefers-reduced-motion: reduce) {
   .ton, .ton:active { transition: none; }
   .ton[aria-busy="true"] i, .ton[aria-pressed="true"]::after { animation: none; }
-}
-
-/* iPhone: am Seitenrand statt am Bildschirm, damit Safaris Leiste frei bleibt */
-@supports (-webkit-touch-callout: none) {
-  @media (max-width: 500px) and (max-aspect-ratio: 4/5) {
-    .ton { position: absolute; }
-  }
 }
