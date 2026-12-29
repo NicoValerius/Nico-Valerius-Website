@@ -108,6 +108,8 @@ body:has(.doc)::before { opacity: 0.18; }
    länger, damit es unten hinter der Adressleiste weiterläuft. */
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 500px) and (max-aspect-ratio: 4/5) {
+    /* kein Nachfedern, sonst sieht man eine leere Fläche unter dem Bild */
+    html:has(.home) { overscroll-behavior-y: none; }
     body:has(.home) { position: relative; }
     body:has(.home)::before {
       position: absolute;
