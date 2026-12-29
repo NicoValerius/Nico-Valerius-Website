@@ -6,9 +6,7 @@
   color-scheme: light dark;
   --bg:           #F2F2F3;
   --text:         #0B0B0C;
-  --secondary:    #66666B;
-  --glow-a:       rgba(0, 0, 0, 0.13);
-  --glow-b:       rgba(0, 0, 0, 0.07);
+  --secondary:    #4C4C51;
   --glass:        rgba(255, 255, 255, 0.58);
   --glass-solid:  rgba(255, 255, 255, 0.94);
   --glass-border: rgba(0, 0, 0, 0.07);
@@ -24,16 +22,14 @@
   :root {
     --bg:           #000000;
     --text:         #F5F5F7;
-    --secondary:    #9C9CA2;
-    --glow-a:       rgba(255, 255, 255, 0.16);
-    --glow-b:       rgba(255, 255, 255, 0.08);
-    --glass:        rgba(255, 255, 255, 0.06);
+    --secondary:    #C2C2C8;
+    --glass:        rgba(16, 16, 18, 0.48);
     --glass-solid:  rgba(28, 28, 30, 0.96);
     --glass-border: rgba(255, 255, 255, 0.10);
     --glass-shine:  rgba(255, 255, 255, 0.08);
     --shadow:       0 12px 40px rgba(0, 0, 0, 0.5);
     --separator:    rgba(255, 255, 255, 0.09);
-    --chevron:      #55555A;
+    --chevron:      #8A8A90;
     --press:        rgba(255, 255, 255, 0.06);
     --focus:        #F5F5F7;
   }
@@ -59,34 +55,59 @@ body {
   overflow-x: hidden;
 }
 
-/* ── Hintergrund-Leuchten (damit das Glas etwas zum Durchscheinen hat) ── */
+/* ── Hintergrundbild ──────────────────────────────────────
+   Vier Dateien: hell/dunkel, jeweils für Computer und Handy.
+   Der Browser lädt immer nur die eine, die er gerade braucht. */
 
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  z-index: -1;
-  border-radius: 50%;
-  pointer-events: none;
+:root { --bild: url("hintergrund-hell.webp"); }
+
+@media (prefers-color-scheme: dark) {
+  :root { --bild: url("hintergrund-dunkel.webp"); }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  :root { --bild: url("hintergrund-hell-handy.webp"); }
+}
+
+@media (max-aspect-ratio: 4/5) and (prefers-color-scheme: dark) {
+  :root { --bild: url("hintergrund-dunkel-handy.webp"); }
 }
 
 body::before {
-  width: 70vmax; height: 70vmax;
-  top: -28vmax; left: -22vmax;
-  background: radial-gradient(closest-side, var(--glow-a), transparent);
-  animation: drift 26s ease-in-out infinite alternate;
-}
-
-body::after {
-  width: 60vmax; height: 60vmax;
-  bottom: -26vmax; right: -20vmax;
-  background: radial-gradient(closest-side, var(--glow-b), transparent);
-  animation: drift 32s ease-in-out infinite alternate-reverse;
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: -3%;
+  background: var(--bild) center / cover no-repeat;
+  pointer-events: none;
+  animation: drift 30s ease-in-out infinite alternate;
 }
 
 @keyframes drift {
-  to { transform: translate(6vmax, 4vmax) scale(1.08); }
+  to { transform: translate(1%, -1%) scale(1.035); }
 }
+
+/* Auf langen Textseiten (Datenschutz) ist das Bild ruhiger */
+body:has(.doc)::before { opacity: 0.18; }
+
+/* Weicher Schleier hinter den Texten, damit alles lesbar bleibt */
+.home h1, .home footer { position: relative; }
+.avatar, .sub, .glass { position: relative; z-index: 1; }
+
+.home h1::before,
+.home footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -14px 6px -72px;
+  border-radius: 60px;
+  background: var(--bg);
+  filter: blur(30px);
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.home footer::before { inset: -16px 60px; }
 
 /* ── Glas ─────────────────────────────────────────────── */
 
@@ -95,8 +116,15 @@ body::after {
   border: 1px solid var(--glass-border);
   border-radius: 18px;
   box-shadow: inset 0 1px 0 var(--glass-shine), var(--shadow);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass {
+    -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(0.64);
+    backdrop-filter: blur(28px) saturate(190%) brightness(0.64);
+  }
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -286,8 +314,10 @@ a:focus-visible {
 
 /* ── Einblenden ───────────────────────────────────────── */
 
-main {
-  animation: in 620ms cubic-bezier(0.32, 0.72, 0, 1) 40ms both;
+/* Jedes Element einzeln einblenden: Liegt die Animation auf <main>,
+   schaltet der Browser das Milchglas darin ab. */
+main > * {
+  animation: in 620ms cubic-bezier(0.32, 0.72, 0, 1) 40ms backwards;
 }
 
 @keyframes in {
@@ -295,6 +325,6 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  main, body::before, body::after { animation: none; }
+  main > *, body::before { animation: none; }
   .item, .item svg { transition: none; }
 }
