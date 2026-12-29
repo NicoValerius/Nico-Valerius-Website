@@ -33,8 +33,16 @@
   const auf = t => { rampe(filter.frequency, 420, 19000, t, 1.5, true); rampe(regler.gain, regler.gain.value, LAUT, t, 0.09); };
   const zu = t => { rampe(filter.frequency, Math.min(filter.frequency.value, 7000), 160, t, 0.38, true); rampe(regler.gain, regler.gain.value, 0, t, 0.42); };
 
+  // kurzer Klick sofort beim Tippen, hoch für an, tief für aus
+  const klick = hz => {
+    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(hz, t); o.frequency.exponentialRampToValueAtTime(hz / 4, t + 0.05);
+    g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.07);
+  };
+
   const spiel = async () => {
-    bereit(); ctx.resume(); an = true; zeige();
+    bereit(); ctx.resume(); klick(1400); an = true; zeige();
     if (quelle) { auf(ctx.currentTime); tanz(); return; }
     knopf.setAttribute('aria-busy', 'true');
     try {
@@ -50,7 +58,7 @@
     finally { knopf.removeAttribute('aria-busy'); }
   };
   const stopp = () => {
-    an = false; knopf.removeAttribute('aria-busy'); zeige(); zu(ctx.currentTime);
+    klick(700); an = false; knopf.removeAttribute('aria-busy'); zeige(); zu(ctx.currentTime);
     setTimeout(() => { if (!an) ctx.suspend(); }, 480);
   };
 
