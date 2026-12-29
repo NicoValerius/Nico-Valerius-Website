@@ -87,7 +87,7 @@ body:has(.doc)::before { opacity: 0.18; }
 
 /* Weicher Schleier hinter den Texten, damit alles lesbar bleibt */
 .home h1, .home footer { position: relative; }
-.avatar, .sub, .glass { position: relative; z-index: 1; }
+.sub, .glass { position: relative; z-index: 1; }
 
 .home h1::before,
 .home footer::before {
@@ -136,14 +136,6 @@ body:has(.doc)::before { opacity: 0.18; }
   max-width: 380px;
   min-height: calc(100svh - 80px);
   margin: 0 auto;
-}
-
-.avatar {
-  display: block;
-  width: 84px;
-  height: 84px;
-  margin: 0 auto 22px;
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.22));
 }
 
 h1 {
